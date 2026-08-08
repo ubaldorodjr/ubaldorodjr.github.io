@@ -14,53 +14,32 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
-// Project accordion
-document.querySelectorAll('.project-head').forEach(head => {
-  head.addEventListener('click', () => {
-    const project = head.closest('.project');
-    const isOpen = project.classList.contains('is-open');
-
-    document.querySelectorAll('.project').forEach(p => {
-      p.classList.remove('is-open');
-      p.querySelector('.project-head').setAttribute('aria-expanded', 'false');
-    });
-
-    if (!isOpen) {
-      project.classList.add('is-open');
-      head.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-function openProject(id) {
-  document.querySelectorAll('.project').forEach(p => {
-    p.classList.remove('is-open');
-    p.querySelector('.project-head').setAttribute('aria-expanded', 'false');
-  });
+function scrollToProject(id) {
   const project = document.getElementById(id);
   if (project) {
-    project.classList.add('is-open');
-    project.querySelector('.project-head').setAttribute('aria-expanded', 'true');
     project.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    project.style.transition = 'background-color 0.3s ease';
+    project.style.backgroundColor = '#FDF6E3';
+    setTimeout(() => { project.style.backgroundColor = ''; }, 1600);
   }
 }
 
-// Leaflet map
+// Leaflet map — light basemap to match the formal theme
 const map = L.map('heroMap', {
   scrollWheelZoom: false,
   zoomControl: true,
   attributionControl: true
 }).setView([34.52, -119.95], 9);
 
-L.tileLayer('https://tiles.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://tiles.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
   maxZoom: 19
 }).addTo(map);
 
 const pinIcon = L.divIcon({
   className: 'gis-pin',
-  iconSize: [16, 16],
-  iconAnchor: [8, 16]
+  iconSize: [14, 14],
+  iconAnchor: [7, 14]
 });
 
 const sites = [
@@ -72,20 +51,20 @@ const sites = [
 
 sites.forEach(site => {
   const marker = L.marker([site.lat, site.lng], { icon: pinIcon }).addTo(map);
-  marker.bindPopup(`<strong>${site.name}</strong><br><a href="#" data-target="${site.id}">View project &rarr;</a>`);
+  marker.bindPopup(`<strong>${site.name}</strong><br><a href="#" data-target="${site.id}">View case study &rarr;</a>`);
   marker.on('popupopen', () => {
     const link = document.querySelector(`.leaflet-popup-content a[data-target="${site.id}"]`);
     if (link) {
       link.addEventListener('click', (e) => {
         e.preventDefault();
-        openProject(site.id);
+        scrollToProject(site.id);
       });
     }
   });
 });
 
 // Scroll reveal
-const revealTargets = document.querySelectorAll('.project, .legend-grid, .about-block, .storymap-frame');
+const revealTargets = document.querySelectorAll('.project, .qual-grid, .about-block, .storymap-frame');
 revealTargets.forEach(el => el.classList.add('reveal'));
 
 const observer = new IntersectionObserver((entries) => {
@@ -95,7 +74,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
 revealTargets.forEach(el => observer.observe(el));
 

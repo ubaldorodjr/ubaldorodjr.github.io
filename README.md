@@ -1,43 +1,42 @@
 # Ubaldo Rodriguez — GIS Portfolio
 
-A single-page portfolio site built with plain HTML/CSS/JS (no build step, no dependencies to install). Features an interactive Leaflet map of project locations and an embedded ArcGIS StoryMap.
+A single-page portfolio site built with plain HTML/CSS/JS (no build step, no dependencies to install). Formal, report-style layout with real ArcGIS Pro map exports, an interactive Leaflet locator map, and an embedded ArcGIS StoryMap.
 
-## Deploying to GitHub Pages
+## File structure
 
-1. Create a new repository on GitHub (e.g. `portfolio` or `yourname.github.io` — the latter gives you a URL like `yourname.github.io` with no extra path).
-2. Push these files to the repository root:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio site"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   git push -u origin main
-   ```
-3. On GitHub: go to the repo's **Settings > Pages**.
-4. Under **Build and deployment**, set **Source** to `Deploy from a branch`, branch `main`, folder `/ (root)`. Save.
-5. GitHub will give you a live URL within a minute or two, typically:
-   - `https://YOUR_USERNAME.github.io/YOUR_REPO/` (normal repo name), or
-   - `https://YOUR_USERNAME.github.io/` (if the repo is named exactly `YOUR_USERNAME.github.io`)
+All files sit flat in the repo root (matches how GitHub's drag-and-drop upload works):
 
-## Using a custom domain (optional)
+```
+index.html
+style.css
+script.js
+images/
+  crime-points.jpg
+  crime-density.jpg
+  graffiti-bivariate.jpg
+  graffiti-density.jpg
+  transit-poster-full.jpg
+  transit-poster.pdf
+```
 
-If you buy a domain (e.g. from Namecheap, Google Domains, Cloudflare):
-1. Add a `CNAME` file to the repo root containing just your domain, e.g. `ubaldorodriguez.com`.
-2. In your domain registrar's DNS settings, add either:
-   - An `A` record pointing to GitHub's IPs (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), or
-   - A `CNAME` record pointing to `YOUR_USERNAME.github.io`
-3. Back in repo Settings > Pages, enter your custom domain and enable "Enforce HTTPS" once it's verified.
+## Updating on GitHub (no terminal needed)
+
+1. Go to your repo on github.com.
+2. Click into the file you want to change (e.g. `index.html`).
+3. Click the pencil icon (top right) to edit.
+4. Make your change, scroll down, click **Commit changes** directly to `main`.
+5. Wait about a minute, then hard-refresh your live site (Cmd+Shift+R / Ctrl+Shift+R) to bypass browser cache.
+
+To add new images: on the repo's main page, click **Add file > Upload files**, drag them into the `images/` folder path, and commit.
 
 ## Editing content
 
-- **Projects**: edit the `<article class="project">` blocks in `index.html`. Each has `data-lat`/`data-lng` used implicitly for reference — the actual map coordinates live in `js/script.js` in the `sites` array, so update both if a project's location changes.
-- **Map markers**: `js/script.js`, the `sites` array near the bottom.
-- **StoryMap embed**: swap the `src` on the `<iframe>` in the `#storymap` section for any other ArcGIS StoryMap or web map URL.
-- **Colors/fonts**: all defined as CSS variables at the top of `css/style.css` — change once, applies everywhere.
+- **Case studies**: each is an `<article class="project">` block in `index.html`. Text, bullet points, and tags all live directly in the markup.
+- **Map images**: swap the `src` on any `<img>` tag inside a `.project-figure` div for a new file in `images/`.
+- **Map markers / locator map**: `script.js`, the `sites` array — update `lat`/`lng` if a project location changes.
+- **StoryMap embed**: swap the `src` on the `<iframe>` in the `#storymap` section for a different StoryMap or web map URL.
+- **Colors/fonts**: defined as CSS variables at the top of `style.css` — change once, applies everywhere.
 
-## Adding real screenshots
+## Adding more projects
 
-Right now the project cards are text-only. To add screenshots of your ArcGIS Pro maps:
-1. Drop image files into a new `images/` folder.
-2. Inside each `.project-body` div in `index.html`, add `<img src="images/yourfile.jpg" alt="Description of the map" style="width:100%; border-radius:6px; margin-bottom:16px;">` before the `<ul>`.
+Copy an existing `<article class="project">` block, update its content and images, and add a matching entry to the `sites` array in `script.js` if you want it pinned on the locator map.
