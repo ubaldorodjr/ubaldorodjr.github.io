@@ -270,7 +270,7 @@ section > h2 {
   position: fixed;
   inset: 0;
   background: rgba(15, 20, 26, 0.92);
-  z-index: 200;
+  z-index: 9999;
   display: none;
   align-items: center;
   justify-content: center;

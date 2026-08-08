@@ -78,15 +78,58 @@ const pinIcon = L.divIcon({
 });
 
 const sites = [
-  { id: 'project-transit', name: 'Transit stop ridership & land use', lat: 34.4358, lng: -119.8276 },
-  { id: 'project-crime', name: 'Crime & safety infrastructure mapping', lat: 34.4133, lng: -119.8610 },
-  { id: 'project-graffiti', name: 'Graffiti, zoning & land use analysis', lat: 34.4145, lng: -119.8570 },
-  { id: 'project-losalamos', name: 'Transit expansion planning proposal', lat: 34.7458, lng: -120.2793 }
+  {
+    id: 'project-transit',
+    name: 'Transit stop ridership & land use',
+    lat: 34.428, lng: -119.885,
+    // Bounds per the StoryMap's own "Area of Study" figure: west past Naples,
+    // east bounded at Fairview Ave (per the poster's stated research question,
+    // "ridership in the area west of Fairview Avenue"), north past US-101, south to the coast.
+    bounds: [[34.462, -119.940], [34.462, -119.850], [34.404, -119.850], [34.404, -119.940]]
+  },
+  {
+    id: 'project-crime',
+    name: 'Crime & safety infrastructure mapping',
+    lat: 34.4133, lng: -119.8610,
+    // Bounds read directly off the map's own street labels: Whittier/Ocean Bluff (west),
+    // Girsh Park/Storke Rd (north), Hwy 217 / UCSB Events Center / Lagoon Rd (east), coast (south).
+    bounds: [[34.446, -119.888], [34.446, -119.835], [34.401, -119.835], [34.401, -119.888]]
+  },
+  {
+    id: 'project-graffiti',
+    name: 'Graffiti, zoning & land use analysis',
+    lat: 34.4100, lng: -119.8620,
+    // Isla Vista proper: El Colegio Rd (north) to the coast (south), Camino Corto (west)
+    // to the UCSB/IV border near El Embarcadero (east).
+    bounds: [[34.415, -119.874], [34.415, -119.850], [34.404, -119.850], [34.404, -119.874]]
+  },
+  {
+    id: 'project-losalamos',
+    name: 'Transit expansion planning proposal',
+    lat: 34.7458, lng: -120.2793,
+    bounds: [[34.751, -120.286], [34.751, -120.272], [34.740, -120.272], [34.740, -120.286]]
+  }
 ];
+
+let activeStudyArea = null;
+
+function showStudyArea(bounds) {
+  if (activeStudyArea) {
+    map.removeLayer(activeStudyArea);
+  }
+  activeStudyArea = L.polygon(bounds, {
+    color: '#003660',
+    weight: 1.5,
+    dashArray: '6, 6',
+    fillColor: '#FEBC11',
+    fillOpacity: 0.10
+  }).addTo(map);
+}
 
 sites.forEach(site => {
   const marker = L.marker([site.lat, site.lng], { icon: pinIcon }).addTo(map);
   marker.bindPopup(`<strong>${site.name}</strong><br><a href="#" data-target="${site.id}">View case study &rarr;</a>`);
+  marker.on('click', () => showStudyArea(site.bounds));
   marker.on('popupopen', () => {
     const link = document.querySelector(`.leaflet-popup-content a[data-target="${site.id}"]`);
     if (link) {
