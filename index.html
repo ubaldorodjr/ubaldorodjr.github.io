@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubaldo Rodriguez — GIS &amp; Spatial Planning</title>
+<meta name="description" content="GIS analyst and spatial planner. Transit, land use, and public safety mapping with ArcGIS Pro and ArcGIS Online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">U.R.<span class="nav-mark-sub">GIS</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#storymap">Featured story</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="coord-label">34.4358&deg; N, 119.8276&deg; W &mdash; SANTA BARBARA COUNTY, CA</p>
+      <h1>Reading the land <br>before it's built on.</h1>
+      <p class="hero-sub">I'm Ubaldo Rodriguez, a GIS analyst and geography graduate from UC Santa Barbara. I turn raw municipal and transit data into maps that inform how communities get planned &mdash; land use, transit access, and public safety.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">See the work</a>
+        <a href="mailto:urodriguezjr@icloud.com" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-map-wrap">
+      <div class="map-frame-label">
+        <span>LAYER 01</span>
+        <span>PROJECT SITES</span>
+      </div>
+      <div id="heroMap" role="img" aria-label="Interactive map showing four project locations across Goleta, Isla Vista, and Los Alamos, California"></div>
+      <p class="map-hint">Click a marker to jump to the project</p>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <p class="eyebrow">LAYER 02 &mdash; PROJECTS</p>
+    <h2>Four datasets, four decisions.</h2>
+
+    <div class="project-list" id="projectList">
+
+      <article class="project" id="project-transit" data-lat="34.4358" data-lng="-119.8276">
+        <button class="project-head" aria-expanded="false">
+          <div class="project-head-text">
+            <span class="project-meta">SPRING 2025 &middot; GOLETA / ISLA VISTA / UCSB</span>
+            <h3>Transit stop ridership &amp; land use analysis</h3>
+          </div>
+          <span class="project-toggle" aria-hidden="true">+</span>
+        </button>
+        <div class="project-body">
+          <p>An independent GIS project assessing what actually drives transit use across the South Coast.</p>
+          <ul>
+            <li>Assessed 117 transit stops across Goleta, Isla Vista, and UCSB, scoring physical attributes and joining them to six months of ridership data.</li>
+            <li>Ran an Ordinary Least Squares regression in ArcGIS Pro across multiple zones and time periods, cross-referencing zoning designations to interpret how land use type correlated with ridership.</li>
+            <li>Processed a 302,000-row GTFS transit dataset in Excel with Power Query; published findings as a public poster and a StoryMap.</li>
+          </ul>
+          <div class="project-tags">
+            <span>ArcGIS Pro</span><span>OLS regression</span><span>GTFS data</span><span>Power Query</span>
+          </div>
+          <a href="#storymap" class="project-link">View the full StoryMap &rarr;</a>
+        </div>
+      </article>
+
+      <article class="project" id="project-crime" data-lat="34.4133" data-lng="-119.8610">
+        <button class="project-head" aria-expanded="false">
+          <div class="project-head-text">
+            <span class="project-meta">FALL 2025 &middot; UCSB &amp; ISLA VISTA</span>
+            <h3>Crime &amp; safety infrastructure mapping</h3>
+          </div>
+          <span class="project-toggle" aria-hidden="true">+</span>
+        </button>
+        <div class="project-body">
+          <p>A public-safety mapping project connecting incident data to physical infrastructure gaps.</p>
+          <ul>
+            <li>Mapped campus crime data against street lighting and emergency phone locations using ArcGIS Pro to identify safety gaps and inform siting recommendations.</li>
+            <li>Generalized vague, inconsistently reported location data into a clean spatial dataset suitable for kernel density and public-facing safety maps.</li>
+          </ul>
+          <div class="project-tags">
+            <span>ArcGIS Pro</span><span>Kernel density</span><span>Data cleaning</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="project-graffiti" data-lat="34.4145" data-lng="-119.8570">
+        <button class="project-head" aria-expanded="false">
+          <div class="project-head-text">
+            <span class="project-meta">WINTER 2025 &middot; ISLA VISTA</span>
+            <h3>Graffiti, zoning &amp; land use pattern analysis</h3>
+          </div>
+          <span class="project-toggle" aria-hidden="true">+</span>
+        </button>
+        <div class="project-body">
+          <p>A spatial statistics project linking informal land markings back to formal zoning patterns.</p>
+          <ul>
+            <li>Analyzed graffiti density against zoning designations and census data in Isla Vista using Local Bivariate and cluster/outlier analysis to connect spatial patterns to land use.</li>
+            <li>Built convex hull hotspot polygons and combined datasets to compare activity levels across zoning districts.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Cluster analysis</span><span>Census data</span><span>Hotspot mapping</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="project-losalamos" data-lat="34.7458" data-lng="-120.2793">
+        <button class="project-head" aria-expanded="false">
+          <div class="project-head-text">
+            <span class="project-meta">SPRING 2024 &middot; LOS ALAMOS, CA</span>
+            <h3>Transit expansion planning proposal</h3>
+          </div>
+          <span class="project-toggle" aria-hidden="true">+</span>
+        </button>
+        <div class="project-body">
+          <p>A research proposal restoring transit service to an underserved rural community.</p>
+          <ul>
+            <li>Authored a full planning proposal incorporating demographics, station design, funding pathways, and phased implementation for a rural community with no current transit access.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Policy writing</span><span>Demographic analysis</span><span>Rural transit</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="storymap-section" id="storymap">
+    <p class="eyebrow">LAYER 03 &mdash; FEATURED STORY</p>
+    <h2>Analyzing transit stops in Goleta</h2>
+    <p class="storymap-sub">Built with SB MTD ridership data and a set of self-created stop quality attributes &mdash; published as a public ArcGIS StoryMap.</p>
+    <div class="storymap-frame">
+      <iframe
+        src="https://storymaps.arcgis.com/stories/9582b2d33944490090e20402a3ea6ccf?header"
+        loading="lazy"
+        title="Analyzing Transit Stops In Goleta — ArcGIS StoryMap"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <a href="https://storymaps.arcgis.com/stories/9582b2d33944490090e20402a3ea6ccf" target="_blank" rel="noopener" class="project-link">Open full StoryMap in a new tab &rarr;</a>
+  </section>
+
+  <section class="skills" id="skills">
+    <p class="eyebrow">LAYER 04 &mdash; LEGEND</p>
+    <h2>Tools &amp; methods</h2>
+    <div class="legend-grid">
+      <div class="legend-group">
+        <p class="legend-label">Advanced</p>
+        <ul class="legend-list">
+          <li><span class="legend-swatch swatch-a"></span>ArcGIS Pro</li>
+          <li><span class="legend-swatch swatch-a"></span>ArcGIS Online</li>
+          <li><span class="legend-swatch swatch-a"></span>SolidWorks</li>
+        </ul>
+      </div>
+      <div class="legend-group">
+        <p class="legend-label">Intermediate</p>
+        <ul class="legend-list">
+          <li><span class="legend-swatch swatch-b"></span>Excel &amp; Power Query</li>
+          <li><span class="legend-swatch swatch-b"></span>AutoCAD</li>
+          <li><span class="legend-swatch swatch-b"></span>Spatial regression</li>
+        </ul>
+      </div>
+      <div class="legend-group">
+        <p class="legend-label">Methods applied</p>
+        <ul class="legend-list">
+          <li><span class="legend-swatch swatch-c"></span>OLS regression</li>
+          <li><span class="legend-swatch swatch-c"></span>Kernel density</li>
+          <li><span class="legend-swatch swatch-c"></span>Cluster &amp; outlier analysis</li>
+          <li><span class="legend-swatch swatch-c"></span>Hotspot mapping</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <p class="legend-label">Education</p>
+      <p class="about-line"><strong>University of California, Santa Barbara</strong> &mdash; B.A. Geography, GIS Emphasis (degree conferral Sep 2026)</p>
+      <p class="about-line-sub">Coursework: Environmental Planning, GIS &amp; Science, Urban Transportation Planning, Spatial Economic Theory, Quantitative Spatial Analysis, Cartography</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="cartouche">
+    <p class="coord-label">END OF MAP</p>
+    <h2>Let's talk about the next dataset.</h2>
+    <p class="contact-sub">Open to entry-level community planning and GIS roles.</p>
+    <div class="contact-details">
+      <a href="mailto:urodriguezjr@icloud.com">urodriguezjr@icloud.com</a>
+      <span class="contact-sep">&middot;</span>
+      <a href="tel:+18054158031">(805) 415-8031</a>
+      <span class="contact-sep">&middot;</span>
+      <span>Los Alamos, CA</span>
+    </div>
+  </div>
+  <p class="footer-fine">Built &amp; self-hosted &middot; <span id="year"></span></p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
