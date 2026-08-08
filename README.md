@@ -4,19 +4,18 @@ A single-page portfolio site built with plain HTML/CSS/JS (no build step, no dep
 
 ## File structure
 
-All files sit flat in the repo root (matches how GitHub's drag-and-drop upload works):
+Everything sits flat in the repo root — no subfolders, so there's nothing that can go wrong with drag-and-drop uploads:
 
 ```
 index.html
 style.css
 script.js
-images/
-  crime-points.jpg
-  crime-density.jpg
-  graffiti-bivariate.jpg
-  graffiti-density.jpg
-  transit-poster-full.jpg
-  transit-poster.pdf
+crime-points.jpg
+crime-density.jpg
+graffiti-bivariate.jpg
+graffiti-density.jpg
+transit-poster-full.jpg
+transit-poster.pdf
 ```
 
 ## Updating on GitHub (no terminal needed)
@@ -27,16 +26,16 @@ images/
 4. Make your change, scroll down, click **Commit changes** directly to `main`.
 5. Wait about a minute, then hard-refresh your live site (Cmd+Shift+R / Ctrl+Shift+R) to bypass browser cache.
 
-To add new images: on the repo's main page, click **Add file > Upload files**, drag them into the `images/` folder path, and commit.
+To add a new image: on the repo's main page, click **Add file > Upload files**, drag the image file straight into the drop zone (no folder needed), and commit.
 
 ## Editing content
 
 - **Case studies**: each is an `<article class="project">` block in `index.html`. Text, bullet points, and tags all live directly in the markup.
-- **Map images**: swap the `src` on any `<img>` tag inside a `.project-figure` div for a new file in `images/`.
+- **Map images**: swap the `src` on any `<img>` tag inside a `.project-figure` div for a different filename.
 - **Map markers / locator map**: `script.js`, the `sites` array — update `lat`/`lng` if a project location changes.
 - **StoryMap embed**: swap the `src` on the `<iframe>` in the `#storymap` section for a different StoryMap or web map URL.
 - **Colors/fonts**: defined as CSS variables at the top of `style.css` — change once, applies everywhere.
 
 ## Adding more projects
 
-Copy an existing `<article class="project">` block, update its content and images, and add a matching entry to the `sites` array in `script.js` if you want it pinned on the locator map.
+Copy an existing `<article class="project">` block, update its content and image filenames, and add a matching entry to the `sites` array in `script.js` if you want it pinned on the locator map.
