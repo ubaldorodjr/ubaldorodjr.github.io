@@ -13,6 +13,12 @@
 </head>
 <body>
 
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark">Ubaldo Rodriguez <span class="nav-mark-sub">GIS &amp; Spatial Planning</span></a>
@@ -55,17 +61,25 @@
 
       <article class="project" id="project-transit" data-lat="34.4358" data-lng="-119.8276">
         <div class="project-figure">
-          <img src="transit-poster-full.jpg" alt="Research poster: Santa Barbara MTD, effects of transit stop qualities on ridership, by Ubaldo Rodriguez" loading="lazy">
+          <button class="zoomable" data-caption="Fig. 2 — Santa Barbara MTD: effects of transit stop qualities on ridership. Research poster, Spring 2025.">
+            <img src="transit-poster-full.jpg" alt="Research poster: Santa Barbara MTD, effects of transit stop qualities on ridership, by Ubaldo Rodriguez" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
         </div>
         <div class="project-content">
           <span class="project-meta">Spring 2025 &middot; Goleta / Isla Vista / UCSB</span>
           <h3>Transit stop ridership &amp; land use analysis</h3>
-          <p>An independent research project assessing what physical and land-use attributes actually drive transit ridership along the South Coast.</p>
+          <p>An independent research project asking a question that turns out to matter a lot for transit agencies: is low ridership a service problem, or a stop-design problem? I built a dataset that could actually answer that, rather than guess at it.</p>
           <ul>
-            <li>Assessed 117 transit stops across Goleta, Isla Vista, and UCSB, scoring physical attributes and joining them to six months of SB MTD ridership data.</li>
-            <li>Ran an Ordinary Least Squares regression in ArcGIS Pro across multiple zones and time periods, cross-referencing zoning designations to interpret how land use type correlated with ridership.</li>
-            <li>Processed a 302,000-row GTFS transit dataset in Excel with Power Query; published findings as a public research poster and an ArcGIS StoryMap.</li>
+            <li>Assessed 117 transit stops across Goleta, Isla Vista, and UCSB, scoring physical attributes &mdash; shelter presence, lighting, seating, bike parking, ADA accessibility &mdash; on-site and cross-referenced them against six months of SB MTD ridership data.</li>
+            <li>Ran an Ordinary Least Squares regression in ArcGIS Pro across multiple zones and time periods (all-day, peak-afternoon, and night), cross-referencing zoning designations to interpret how land use type correlated with ridership independent of stop quality.</li>
+            <li>Processed a 302,000-row GTFS transit dataset in Excel with Power Query &mdash; roughly 750 derived columns per stop after unpacking nested arrival-time data &mdash; to calculate wait times and boarding volume per stop, per day.</li>
+            <li>Findings: infrastructure specifics (trash cans, wheelchair accessibility, bike parking) correlated with ridership more consistently than general "stop quality" scores did, suggesting agencies get more return from targeted amenity fixes than broad aesthetic upgrades.</li>
           </ul>
+          <p class="project-impact">
+            <strong>Why it matters</strong>
+            This project came out of a simple observation: everyone at UCSB uses these bus stops, but almost no one had asked whether their design actually shapes ridership. I sourced ridership and demographic data directly from SB MTD's Planning and Marketing Manager, and briefed a Goleta City Council member on the findings &mdash; my first experience translating a spatial analysis into something a public agency could act on, which is exactly the kind of applied work I want to keep doing in community planning.
+          </p>
           <div class="project-tags">
             <span>ArcGIS Pro</span><span>OLS regression</span><span>GTFS data</span><span>Power Query</span>
           </div>
@@ -78,17 +92,28 @@
 
       <article class="project" id="project-crime" data-lat="34.4133" data-lng="-119.8610">
         <div class="project-figure project-figure-pair">
-          <img src="crime-points.jpg" alt="Map of reported crime activity in Isla Vista and UCSB, ArcGIS Pro" loading="lazy">
-          <img src="crime-density.jpg" alt="Kernel density heatmap of crime activity in Isla Vista and UCSB" loading="lazy">
+          <button class="zoomable" data-caption="Fig. 3 — Reported crime activity, Isla Vista and UCSB. Point map, ArcGIS Pro.">
+            <img src="crime-points.jpg" alt="Map of reported crime activity in Isla Vista and UCSB, ArcGIS Pro" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <button class="zoomable" data-caption="Fig. 4 — Kernel density estimation of crime activity, Isla Vista and UCSB.">
+            <img src="crime-density.jpg" alt="Kernel density heatmap of crime activity in Isla Vista and UCSB" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
         </div>
         <div class="project-content">
           <span class="project-meta">Fall 2025 &middot; UCSB &amp; Isla Vista</span>
           <h3>Crime &amp; safety infrastructure mapping</h3>
-          <p>A public-safety mapping project connecting incident data to physical infrastructure gaps in street lighting and emergency phone coverage.</p>
+          <p>A public-safety mapping project built around one guiding question: where is crime happening, and can that be turned into something people can actually use to make safer decisions &mdash; not just a map for its own sake.</p>
           <ul>
-            <li>Mapped campus crime data against street lighting and emergency phone locations using ArcGIS Pro to identify safety gaps and inform siting recommendations.</li>
-            <li>Generalized vague, inconsistently reported location data into a clean spatial dataset suitable for kernel density analysis and public-facing safety maps.</li>
+            <li>Mapped campus and Isla Vista crime data against street lighting and emergency phone locations using ArcGIS Pro to identify where safety infrastructure was thin relative to reported incidents.</li>
+            <li>Generalized vague, inconsistently reported location data (address ranges, cross-streets, "near X building") into a clean, geocoded spatial dataset suitable for kernel density analysis &mdash; the least glamorous part of the project, and the one that made everything downstream possible.</li>
+            <li>Produced a kernel density surface highlighting concentration hot spots, cross-referenced against the lighting/phone coverage layer to flag specific intersections and pathways as siting priorities.</li>
           </ul>
+          <p class="project-impact">
+            <strong>Why it matters</strong>
+            The point of this project was never just "here's where crime happens" &mdash; UCSB Police already track that. The value is connecting incident concentration to specific, fundable infrastructure decisions: which corner needs a light, which pathway needs an emergency phone. That's the difference between a map that informs and a map that sits unused, and it's the standard I try to hold every project to.
+          </p>
           <div class="project-tags">
             <span>ArcGIS Pro</span><span>Kernel density</span><span>Data cleaning</span>
           </div>
@@ -97,17 +122,28 @@
 
       <article class="project" id="project-graffiti" data-lat="34.4145" data-lng="-119.8570">
         <div class="project-figure project-figure-pair">
-          <img src="graffiti-bivariate.jpg" alt="Local Bivariate relationship analysis of graffiti and zoning in Isla Vista" loading="lazy">
-          <img src="graffiti-density.jpg" alt="Graffiti density map of Isla Vista, ArcGIS Pro" loading="lazy">
+          <button class="zoomable" data-caption="Fig. 5 — Local Bivariate relationship analysis, graffiti density vs. zoning, Isla Vista.">
+            <img src="graffiti-bivariate.jpg" alt="Local Bivariate relationship analysis of graffiti and zoning in Isla Vista" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <button class="zoomable" data-caption="Fig. 6 — Graffiti density, Isla Vista. ArcGIS Pro kernel density surface.">
+            <img src="graffiti-density.jpg" alt="Graffiti density map of Isla Vista, ArcGIS Pro" loading="lazy">
+            <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
         </div>
         <div class="project-content">
           <span class="project-meta">Winter 2025 &middot; Isla Vista &middot; team project</span>
           <h3>Graffiti, zoning &amp; land use pattern analysis</h3>
-          <p>A spatial statistics project with two collaborators, linking informal land markings back to formal zoning patterns.</p>
+          <p>A spatial statistics project with two collaborators, treating graffiti not as vandalism to catalog but as an informal data layer &mdash; a proxy for where the built environment and land use policy are creating friction.</p>
           <ul>
-            <li>Analyzed graffiti density against zoning designations and census data in Isla Vista using Local Bivariate and cluster/outlier analysis to connect spatial patterns to land use.</li>
-            <li>Built convex hull hotspot polygons and combined datasets to compare activity levels across zoning districts.</li>
+            <li>Analyzed graffiti density against zoning designations and census data in Isla Vista using Local Bivariate and cluster/outlier analysis to test whether specific zoning types (commercial, high-density residential, open space) predicted where graffiti clustered.</li>
+            <li>Built convex hull hotspot polygons and combined datasets to compare activity levels across zoning districts, rather than relying on a single density surface that would have flattened those differences.</li>
+            <li>Field-verified a subset of locations and logged severity and photo documentation to cross-check the automated clustering output against ground truth.</li>
           </ul>
+          <p class="project-impact">
+            <strong>Why it matters</strong>
+            Splitting the analysis by zoning district, instead of treating Isla Vista as one uniform area, was the key methodological decision &mdash; it revealed that clustering patterns differed meaningfully between commercial corridors and residential blocks, which a single citywide heatmap would have hidden. It's a small project, but it's where I first learned that how you segment your study area can change your conclusions as much as the analysis method itself.
+          </p>
           <div class="project-tags">
             <span>Cluster analysis</span><span>Census data</span><span>Hotspot mapping</span>
           </div>
@@ -118,11 +154,16 @@
         <div class="project-content project-content-full">
           <span class="project-meta">Spring 2024 &middot; Los Alamos, CA &middot; GEOG 117</span>
           <h3>Transit expansion planning proposal</h3>
-          <p>A research proposal restoring transit service to Los Alamos, an unincorporated Santa Barbara County community with a population of roughly 1,839 and no current fixed-route transit access.</p>
+          <p>A research proposal restoring transit service to Los Alamos, an unincorporated Santa Barbara County community with a population of roughly 1,839 and no current fixed-route transit access &mdash; also where I grew up, which made the access gap personal rather than abstract.</p>
           <ul>
-            <li>Authored a full planning proposal incorporating demographics, station design, funding pathways, and phased implementation.</li>
-            <li>Evaluated integration with existing regional carriers (Clean Air Express, Santa Maria Regional Transit, Amtrak Thruway) and proposed a survey methodology to gauge community demand.</li>
+            <li>Authored a full planning proposal incorporating demographics, station design, funding pathways, and phased implementation, framed around who is actually stranded by the current gap: median household income of $46,930, median age of 68.3.</li>
+            <li>Evaluated integration with existing regional carriers (Clean Air Express, Santa Maria Regional Transit, Amtrak Thruway) rather than proposing a stand-alone service, since Los Alamos sits directly on the Highway 101 corridor between Santa Barbara and San Luis Obispo.</li>
+            <li>Proposed a mixed data-gathering methodology &mdash; agency records plus a door-to-door and QR-code survey &mdash; to capture demand from residents who wouldn't otherwise be represented in existing ridership data, since none currently exists for a town with no transit.</li>
           </ul>
+          <p class="project-impact">
+            <strong>Why it matters</strong>
+            Most transit planning research starts from a location with data. Los Alamos doesn't have any &mdash; no stop, no ridership numbers, no baseline to analyze. The real work here was proposing how you'd even go about building that evidence base from zero, in a town whose median resident is 68 and increasingly car-dependent by necessity rather than choice. It's the project most directly tied to why I want to work in community planning.
+          </p>
           <div class="project-tags">
             <span>Policy writing</span><span>Demographic analysis</span><span>Rural transit</span>
           </div>
