@@ -59,16 +59,16 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
 });
 
-// Leaflet map — light basemap to match the formal theme
+// Leaflet map — Esri light gray basemap to match the formal theme
 const map = L.map('heroMap', {
   scrollWheelZoom: false,
   zoomControl: true,
   attributionControl: true
 }).setView([34.52, -119.95], 9);
 
-L.tileLayer('https://tiles.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  maxZoom: 19
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS, OpenStreetMap contributors',
+  maxZoom: 16
 }).addTo(map);
 
 const pinIcon = L.divIcon({
