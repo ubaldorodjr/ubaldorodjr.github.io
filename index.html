@@ -40,10 +40,10 @@
     <div class="hero-text">
       <p class="kicker">GIS analyst &amp; geography graduate, UC Santa Barbara</p>
       <h1>Spatial analysis for community &amp; transit planning.</h1>
-      <p class="hero-sub">I turn municipal and transit data into evidence-based maps &mdash; identifying where infrastructure gaps exist, how land use correlates with ridership, and where public safety investments matter most. Portfolio below covers four applied GIS projects completed during my geography degree at UCSB.</p>
+      <p class="hero-sub">I turn municipal and transit data into evidence-based maps &mdash; identifying where infrastructure gaps exist, how land use correlates with ridership, and where public safety investments matter most. Portfolio below covers four applied projects completed during my geography degree at UCSB.</p>
       <div class="hero-actions">
         <a href="#work" class="btn btn-primary">View case studies</a>
-        <a href="mailto:urodriguezjr@icloud.com" class="btn btn-ghost">Contact</a>
+        <a href="mailto:usrodriguezjr@icloud.com" class="btn btn-ghost">Contact</a>
       </div>
     </div>
     <figure class="hero-map-wrap">
@@ -55,7 +55,7 @@
   <section class="work" id="work">
     <p class="section-num">01</p>
     <h2>Case studies</h2>
-    <p class="section-intro">Four independent GIS projects completed between 2024 and 2025, spanning transit access, public safety infrastructure, and land use analysis across Goleta, Isla Vista, and Los Alamos, California.</p>
+    <p class="section-intro">Four projects completed between 2024 and 2025, a mix of individual and group work, spanning transit access, public safety infrastructure, and land use analysis across Goleta, Isla Vista, and Los Alamos, California.</p>
 
     <div class="project-list" id="projectList">
 
@@ -71,14 +71,14 @@
           <h3>Transit stop ridership &amp; land use analysis</h3>
           <p>An independent research project asking a question that turns out to matter a lot for transit agencies: is low ridership a service problem, or a stop-design problem? I built a dataset that could actually answer that, rather than guess at it.</p>
           <ul>
-            <li>Assessed 117 transit stops across Goleta, Isla Vista, and UCSB, scoring physical attributes &mdash; shelter presence, lighting, seating, bike parking, ADA accessibility &mdash; on-site and cross-referenced them against six months of SB MTD ridership data.</li>
-            <li>Ran an Ordinary Least Squares regression in ArcGIS Pro across multiple zones and time periods (all-day, peak-afternoon, and night), cross-referencing zoning designations to interpret how land use type correlated with ridership independent of stop quality.</li>
-            <li>Processed a 302,000-row GTFS transit dataset in Excel with Power Query &mdash; roughly 750 derived columns per stop after unpacking nested arrival-time data &mdash; to calculate wait times and boarding volume per stop, per day.</li>
-            <li>Findings: infrastructure specifics (trash cans, wheelchair accessibility, bike parking) correlated with ridership more consistently than general "stop quality" scores did, suggesting agencies get more return from targeted amenity fixes than broad aesthetic upgrades.</li>
+            <li>Assessed 117 transit stops across Goleta, Isla Vista, and UCSB, scoring 12 physical attributes (shelter presence, light quantity and quality, benches, bike parking, wheelchair accessibility, trash cans, and others), using both Apple Maps street view and in-person visits. The scores were then matched to six months of SB MTD ridership data, starting October 2024.</li>
+            <li>Ran Ordinary Least Squares regression in ArcGIS Pro for each study zone and time period (all day, peak afternoon, and night), using the stop attributes plus the population within 300 meters of each stop. I mapped the standardized residuals and checked them against a zoning map to see whether unexplained ridership lined up with zoning type.</li>
+            <li>Processed a 302,000-row GTFS transit dataset in Excel with Power Query, splitting stacked arrival times into an average of about 750 new columns per day of service, to estimate wait times and the number of buses per stop, per day.</li>
+            <li>Findings: bike parking and the number of trash cans had some of the strongest positive coefficients in the zones where they varied (no Goleta-zone stops had bike parking, so it could not be tested there). Shelter presence was also positive, especially at night. Overall stop quality scores did not correlate with ridership, and light quality was inconsistent. This suggests specific infrastructure matters more than perceived quality. The results are correlational, and most ridership is in Isla Vista and UCSB, where bike parking is common.</li>
           </ul>
           <p class="project-impact">
             <strong>Why it matters</strong>
-            This project came out of a simple observation: everyone at UCSB uses these bus stops, but almost no one had asked whether their design actually shapes ridership. I sourced ridership and demographic data directly from SB MTD's Planning and Marketing Manager, and briefed a Goleta City Council member on the findings &mdash; my first experience translating a spatial analysis into something a public agency could act on, which is exactly the kind of applied work I want to keep doing in community planning.
+            This project came out of a simple observation: everyone at UCSB uses these bus stops, but almost no one had asked whether their design actually shapes ridership. I requested ridership and demographic data from SB MTD, where the Planning and Marketing Manager gathered and exported it for me, and I emailed a Goleta City Council member to ask who to contact. It was my first time working with a public agency's data, and it is the kind of applied work I want to keep doing in community planning.
           </p>
           <div class="project-tags">
             <span>ArcGIS Pro</span><span>OLS regression</span><span>GTFS data</span><span>Power Query</span>
@@ -107,12 +107,12 @@
           <p>A public-safety mapping project built around one guiding question: where is crime happening, and can that be turned into something people can actually use to make safer decisions &mdash; not just a map for its own sake.</p>
           <ul>
             <li>Mapped campus and Isla Vista crime data against street lighting and emergency phone locations using ArcGIS Pro to identify where safety infrastructure was thin relative to reported incidents.</li>
-            <li>Generalized vague, inconsistently reported location data (address ranges, cross-streets, "near X building") into a clean, geocoded spatial dataset suitable for kernel density analysis &mdash; the least glamorous part of the project, and the one that made everything downstream possible.</li>
-            <li>Produced a kernel density surface highlighting concentration hot spots, cross-referenced against the lighting/phone coverage layer to flag specific intersections and pathways as siting priorities.</li>
+            <li>Generalized vague, inconsistently reported location data into a clean spatial dataset suitable for kernel density analysis &mdash; the least glamorous part of the project, and the one that made everything downstream possible.</li>
+            <li>Produced a kernel density surface showing where reported crime concentrated, and layered it with the lighting and emergency phone data to inform where those safety features might be sited.</li>
           </ul>
           <p class="project-impact">
             <strong>Why it matters</strong>
-            The point of this project was never just "here's where crime happens" &mdash; UCSB Police already track that. The value is connecting incident concentration to specific, fundable infrastructure decisions: which corner needs a light, which pathway needs an emergency phone. That's the difference between a map that informs and a map that sits unused, and it's the standard I try to hold every project to.
+            The point of this project was never just "here's where crime happens" &mdash; UCSB Police already track that. The aim was to connect incident concentration to specific, fundable infrastructure decisions: which corner might need a light, which pathway might need an emergency phone. That's the difference between a map that informs and a map that sits unused, and it's the standard I try to hold every project to.
           </p>
           <div class="project-tags">
             <span>ArcGIS Pro</span><span>Kernel density</span><span>Data cleaning</span>
@@ -126,7 +126,7 @@
             <img src="graffiti-bivariate.jpg" alt="Local Bivariate relationship analysis of graffiti and zoning in Isla Vista" loading="lazy">
             <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
-          <button class="zoomable" data-caption="Fig. 6 — Graffiti density, Isla Vista. ArcGIS Pro kernel density surface.">
+          <button class="zoomable" data-caption="Fig. 6 — Graffiti density, Isla Vista. ArcGIS Pro.">
             <img src="graffiti-density.jpg" alt="Graffiti density map of Isla Vista, ArcGIS Pro" loading="lazy">
             <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
           </button>
@@ -138,7 +138,6 @@
           <ul>
             <li>Analyzed graffiti density against zoning designations and census data in Isla Vista using Local Bivariate and cluster/outlier analysis to test whether specific zoning types (commercial, high-density residential, open space) predicted where graffiti clustered.</li>
             <li>Built convex hull hotspot polygons and combined datasets to compare activity levels across zoning districts, rather than relying on a single density surface that would have flattened those differences.</li>
-            <li>Field-verified a subset of locations and logged severity and photo documentation to cross-check the automated clustering output against ground truth.</li>
           </ul>
           <p class="project-impact">
             <strong>Why it matters</strong>
@@ -270,7 +269,7 @@
     <h2>Contact</h2>
     <p class="contact-sub">Open to entry-level community planning and GIS analyst roles.</p>
     <table class="contact-table">
-      <tr><td>Email</td><td><a href="mailto:urodriguezjr@icloud.com">urodriguezjr@icloud.com</a></td></tr>
+      <tr><td>Email</td><td><a href="mailto:usrodriguezjr@icloud.com">usrodriguezjr@icloud.com</a></td></tr>
       <tr><td>Location</td><td>Los Alamos, CA</td></tr>
     </table>
   </div>
